@@ -8,11 +8,6 @@ const TOKEN_KEY = "token";
 
 async function analyticsRequest(endpoint, params = {}) {
   const token = localStorage.getItem(TOKEN_KEY);
-
-  if (!token) {
-    throw new Error("Please log in to view analytics.");
-  }
-
   const queryParams = new URLSearchParams();
 
   Object.entries(params).forEach(([key, value]) => {
@@ -24,12 +19,17 @@ async function analyticsRequest(endpoint, params = {}) {
   const query = queryParams.toString();
   const url = `${BASE}/analytics/${endpoint}${query ? `?${query}` : ""}`;
 
+  const headers = {
+    Accept: "application/json",
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   const res = await fetch(url, {
     method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/json",
-    },
+    headers,
   });
 
   const json = await res.json().catch(() => ({}));

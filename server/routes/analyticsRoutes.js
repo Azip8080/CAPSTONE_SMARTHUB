@@ -13,10 +13,10 @@ const {
 const auth = require("../middleware/auth");
 const adminOnly = require("../middleware/adminOnly");
 
-router.get("/distribution", auth, getSDGProjectDistribution);
-router.get("/participation", auth, getSDGParticipation);
-router.get("/trend", auth, getSDGTrend);
-router.get("/dashboard-summary", auth, getDashboardSummary);
+router.get("/distribution", getSDGProjectDistribution);
+router.get("/participation", getSDGParticipation);
+router.get("/trend", getSDGTrend);
+router.get("/dashboard-summary", getDashboardSummary);
 
 router.get("/stats", auth, adminOnly, getStats);
 
